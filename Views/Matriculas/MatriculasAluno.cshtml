@@ -1,0 +1,66 @@
+@model IEnumerable<eadprojeto.Models.Matricula>
+
+@{
+    ViewData["Title"] = "Matrículas do Aluno";
+    var alunoNome = ViewData["AlunoNome"] as string;
+    var alunoId = ViewData["AlunoId"] as int?;
+}
+
+<h1>Matrículas do Aluno: @alunoNome</h1>
+
+<p>
+    <a asp-action="SelecionarCursos" asp-route-alunoId="@alunoId" class="btn btn-primary">Matricular em Novos Cursos</a>
+    <a asp-controller="Alunos" asp-action="Index" class="btn btn-secondary">Voltar para Lista de Alunos</a>
+</p>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Este aluno ainda não está matriculado em nenhum curso.
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Curso</th>
+                <th>Data da Matrícula</th>
+                <th>Preço Pago</th>
+                <th>Status</th>
+                <th>Progresso</th>
+                <th>Nota Final</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Curso?.Titulo</td>
+                    <td>@item.Data.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@item.PrecoPago.ToString("C")</td>
+                    <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                    <td>
+                        <div class="progress">
+                            <div class="progress-bar @(item.Status == StatusMatricula.Concluido ? "bg-success" : 
+                                                      item.Status == StatusMatricula.Cancelado ? "bg-danger" : "bg-primary")" 
+                                 role="progressbar" style="width: @(item.Progresso)%;" 
+                                 aria-valuenow="@item.Progresso" aria-valuemin="0" aria-valuemax="100">
+                                @(item.Progresso)%
+                            </div>
+                        </div>
+                    </td>
+                    <td>@(item.NotaFinal.HasValue ? item.NotaFinal.Value.ToString("N1") : "-")</td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <a asp-action="Edit" asp-route-alunoId="@item.AlunoId" asp-route-cursoId="@item.CursoId" class="btn btn-sm btn-primary">Editar</a>
+                            <a asp-action="Details" asp-route-alunoId="@item.AlunoId" asp-route-cursoId="@item.CursoId" class="btn btn-sm btn-info text-white">Detalhes</a>
+                            <a asp-action="Delete" asp-route-alunoId="@item.AlunoId" asp-route-cursoId="@item.CursoId" class="btn btn-sm btn-danger">Cancelar</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

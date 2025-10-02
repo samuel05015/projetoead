@@ -1,0 +1,42 @@
+@model eadprojeto.Models.Matricula
+
+@{
+    ViewData["Title"] = "Cancelar Matrícula";
+}
+
+<h1>Cancelar Matrícula</h1>
+
+<div class="alert alert-danger">
+    <h3>Tem certeza que deseja cancelar esta matrícula?</h3>
+    <p>Esta ação não poderá ser desfeita.</p>
+</div>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Aluno</dt>
+        <dd class="col-sm-9">@Model.Aluno?.Nome</dd>
+        
+        <dt class="col-sm-3">Curso</dt>
+        <dd class="col-sm-9">@Model.Curso?.Titulo</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Data)</dt>
+        <dd class="col-sm-9">@Model.Data.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PrecoPago)</dt>
+        <dd class="col-sm-9">@Model.PrecoPago.ToString("C")</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Status)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Status)</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Progresso)</dt>
+        <dd class="col-sm-9">@Model.Progresso%</dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="AlunoId" />
+        <input type="hidden" asp-for="CursoId" />
+        <button type="submit" class="btn btn-danger">Confirmar Cancelamento</button>
+        <a asp-action="MatriculasAluno" asp-route-alunoId="@Model.AlunoId" class="btn btn-secondary">Voltar</a>
+    </form>
+</div>

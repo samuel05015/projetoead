@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Nova Matrícula";
+}
+
+<h1>Nova Matrícula</h1>
+<h4>Selecione um aluno para começar</h4>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+            <div class="mb-3">
+                <label for="alunoId" class="form-label">Aluno</label>
+                <select id="alunoId" name="alunoId" class="form-select" required>
+                    <option value="">-- Selecione um aluno --</option>
+                    @foreach (var aluno in ViewBag.Alunos)
+                    {
+                        <option value="@aluno.Value">@aluno.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Avançar</button>
+                <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+            </div>
+        </form>
+    </div>
+</div>

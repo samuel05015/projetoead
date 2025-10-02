@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Plataforma EAD";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Plataforma EAD</h1>
+    <p>Sistema de gerenciamento de matrículas de alunos em cursos</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Alunos</h5>
+                <p class="card-text">Cadastre e gerencie os alunos da plataforma.</p>
+                <a asp-controller="Alunos" asp-action="Index" class="btn btn-primary">Acessar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Cursos</h5>
+                <p class="card-text">Cadastre e gerencie os cursos disponíveis.</p>
+                <a asp-controller="Cursos" asp-action="Index" class="btn btn-primary">Acessar</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Matrículas</h5>
+                <p class="card-text">Realize matrículas de alunos em cursos.</p>
+                <a asp-controller="Matriculas" asp-action="Index" class="btn btn-primary">Acessar</a>
+            </div>
+        </div>
+    </div>
+</div>

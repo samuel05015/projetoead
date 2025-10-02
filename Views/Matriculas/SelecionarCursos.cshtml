@@ -1,0 +1,116 @@
+@model eadprojeto.Models.ViewModels.MatriculaViewModel
+
+@{
+    ViewData["Title"] = "Selecionar Cursos para Matrícula";
+}
+
+<h1>Matrícula de Aluno</h1>
+<h4>Aluno: @Model.AlunoNome</h4>
+
+<hr />
+
+<form asp-action="SelecionarCursos" method="post">
+    <input type="hidden" asp-for="AlunoId" />
+    <input type="hidden" asp-for="AlunoNome" />
+    
+    <div asp-validation-summary="All" class="text-danger"></div>
+    
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Selecionar</th>
+                    <th>Curso</th>
+                    <th>Carga Horária</th>
+                    <th>Preço Base (R$)</th>
+                    <th>Preço a Pagar (R$)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Cursos.Count; i++)
+                {
+                    var curso = Model.Cursos[i];
+                    var statusText = curso.JaMatriculado ? " (Já Matriculado)" : "";
+                    
+                    <tr>
+                        <td>
+                            <input type="hidden" name="Cursos[@i].CursoId" value="@curso.CursoId" />
+                            <input type="hidden" name="Cursos[@i].Titulo" value="@curso.Titulo" />
+                            <input type="hidden" name="Cursos[@i].PrecoBase" value="@curso.PrecoBase" />
+                            <input type="hidden" name="Cursos[@i].CargaHoraria" value="@curso.CargaHoraria" />
+                            <input type="hidden" name="Cursos[@i].JaMatriculado" value="@curso.JaMatriculado.ToString().ToLower()" />
+                            
+                            <div class="form-check">
+                                @if (curso.JaMatriculado)
+                                {
+                                    <input class="form-check-input" type="checkbox" disabled />
+                                    <input type="hidden" name="Cursos[@i].Selecionado" value="false" />
+                                }
+                                else
+                                {
+                                    <input class="form-check-input" type="checkbox" name="Cursos[@i].Selecionado" value="true" />
+                                    <input type="hidden" name="Cursos[@i].Selecionado" value="false" class="checkbox-hidden" />
+                                }
+                            </div>
+                        </td>
+                        <td>@curso.Titulo @statusText</td>
+                        <td>@curso.CargaHoraria horas</td>
+                        <td>@curso.PrecoBase.ToString("N2")</td>
+                        <td>
+                            @if (curso.JaMatriculado)
+                            {
+                                <input type="number" class="form-control" disabled value="@curso.PrecoBase" />
+                                <input type="hidden" name="Cursos[@i].PrecoPago" value="@curso.PrecoBase" />
+                            }
+                            else
+                            {
+                                <input type="number" class="form-control" name="Cursos[@i].PrecoPago" value="@curso.PrecoBase" step="0.01" min="0" />
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Matricular</button>
+        <a asp-controller="Alunos" asp-action="Index" class="btn btn-secondary">Voltar</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Script para controlar checkboxes e campos de preço
+        document.addEventListener('DOMContentLoaded', function() {
+            // Manipular o comportamento dos checkboxes para garantir que o valor correto seja enviado
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:not([disabled])');
+            
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const hiddenInput = this.parentElement.querySelector('.checkbox-hidden');
+                    if (hiddenInput) {
+                        hiddenInput.disabled = this.checked;
+                    }
+                    
+                    const row = this.closest('tr');
+                    const priceInput = row.querySelector('input[type="number"]');
+                    if (priceInput) {
+                        priceInput.disabled = !this.checked;
+                        
+                        // Se desabilitar, definir valor para o preço base
+                        if (!this.checked) {
+                            const precoBase = parseFloat(row.querySelector('td:nth-child(4)').textContent.trim());
+                            priceInput.value = precoBase;
+                        }
+                    }
+                });
+                
+                // Disparar o evento change para configurar o estado inicial
+                checkbox.dispatchEvent(new Event('change'));
+            });
+        });
+    </script>
+}

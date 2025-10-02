@@ -1,0 +1,46 @@
+@model eadprojeto.Models.Matricula
+
+@{
+    ViewData["Title"] = "Detalhes da Matrícula";
+}
+
+<h1>Detalhes da Matrícula</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Aluno</dt>
+        <dd class="col-sm-9">@Model.Aluno?.Nome</dd>
+        
+        <dt class="col-sm-3">Curso</dt>
+        <dd class="col-sm-9">@Model.Curso?.Titulo</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Data)</dt>
+        <dd class="col-sm-9">@Model.Data.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PrecoPago)</dt>
+        <dd class="col-sm-9">@Model.PrecoPago.ToString("C")</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Status)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Status)</dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Progresso)</dt>
+        <dd class="col-sm-9">
+            <div class="progress">
+                <div class="progress-bar @(Model.Status == StatusMatricula.Concluido ? "bg-success" : 
+                                          Model.Status == StatusMatricula.Cancelado ? "bg-danger" : "bg-primary")" 
+                     role="progressbar" style="width: @(Model.Progresso)%;" 
+                     aria-valuenow="@Model.Progresso" aria-valuemin="0" aria-valuemax="100">
+                    @(Model.Progresso)%
+                </div>
+            </div>
+        </dd>
+        
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.NotaFinal)</dt>
+        <dd class="col-sm-9">@(Model.NotaFinal.HasValue ? Model.NotaFinal.Value.ToString("N1") : "-")</dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-alunoId="@Model.AlunoId" asp-route-cursoId="@Model.CursoId" class="btn btn-primary">Editar</a>
+    <a asp-action="MatriculasAluno" asp-route-alunoId="@Model.AlunoId" class="btn btn-secondary">Voltar</a>
+</div>
