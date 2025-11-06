@@ -1,0 +1,179 @@
+@model eadprojeto.Models.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Cadastro";
+}
+
+<style>
+    .auth-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+    }
+
+    .auth-card {
+        background: var(--bg-card);
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+        max-width: 500px;
+        width: 100%;
+    }
+
+    .auth-header {
+        background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-blue) 100%);
+        padding: 3rem 2rem;
+        text-align: center;
+        color: white;
+    }
+
+    .auth-header i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+
+    .auth-header h2 {
+        margin: 0;
+        font-size: 2rem;
+        font-weight: 700;
+        color: white;
+    }
+
+    .auth-body {
+        padding: 2.5rem;
+    }
+
+    .auth-form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .auth-form-group label {
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 0.5rem;
+    }
+
+    .auth-form-group label i {
+        margin-right: 8px;
+        color: var(--accent-green);
+    }
+
+    .auth-form-group input {
+        width: 100%;
+        padding: 0.9rem 1.2rem;
+        background: var(--bg-tertiary);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        color: var(--text-primary);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .auth-form-group input:focus {
+        outline: none;
+        border-color: var(--accent-green);
+        background: var(--bg-card);
+        box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.15);
+    }
+
+    .auth-btn {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 10px;
+        border: none;
+        background: linear-gradient(135deg, var(--accent-green) 0%, var(--accent-blue) 100%);
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+    }
+
+    .auth-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(63, 185, 80, 0.4);
+    }
+
+    .auth-footer {
+        text-align: center;
+        padding: 1.5rem 2.5rem 2.5rem;
+        color: var(--text-secondary);
+    }
+
+    .auth-footer a {
+        color: var(--accent-green);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .auth-footer a:hover {
+        color: var(--accent-blue);
+    }
+</style>
+
+<div class="auth-container animate-fade-in">
+    <div class="auth-card">
+        <div class="auth-header">
+            <i class="bi bi-person-plus"></i>
+            <h2>Crie sua conta</h2>
+            <p style="margin: 0.5rem 0 0 0; opacity: 0.9;">Junte-se à nossa plataforma</p>
+        </div>
+        
+        <div class="auth-body">
+            <form asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger-custom mb-3"></div>
+                
+                <div class="auth-form-group">
+                    <label asp-for="NomeCompleto">
+                        <i class="bi bi-person"></i> @Html.DisplayNameFor(m => m.NomeCompleto)
+                    </label>
+                    <input asp-for="NomeCompleto" type="text" placeholder="Seu nome completo" />
+                    <span asp-validation-for="NomeCompleto" class="text-danger"></span>
+                </div>
+                
+                <div class="auth-form-group">
+                    <label asp-for="Email">
+                        <i class="bi bi-envelope"></i> @Html.DisplayNameFor(m => m.Email)
+                    </label>
+                    <input asp-for="Email" type="email" placeholder="seu@email.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                
+                <div class="auth-form-group">
+                    <label asp-for="Senha">
+                        <i class="bi bi-lock"></i> @Html.DisplayNameFor(m => m.Senha)
+                    </label>
+                    <input asp-for="Senha" type="password" placeholder="Crie uma senha forte" />
+                    <span asp-validation-for="Senha" class="text-danger"></span>
+                </div>
+                
+                <div class="auth-form-group">
+                    <label asp-for="ConfirmarSenha">
+                        <i class="bi bi-lock-fill"></i> @Html.DisplayNameFor(m => m.ConfirmarSenha)
+                    </label>
+                    <input asp-for="ConfirmarSenha" type="password" placeholder="Confirme sua senha" />
+                    <span asp-validation-for="ConfirmarSenha" class="text-danger"></span>
+                </div>
+                
+                <button type="submit" class="auth-btn">
+                    <i class="bi bi-check-circle"></i> Criar Conta
+                </button>
+            </form>
+        </div>
+        
+        <div class="auth-footer">
+            Já tem uma conta? 
+            <a asp-action="Login">Faça login</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

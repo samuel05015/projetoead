@@ -4,38 +4,61 @@
     ViewData["Title"] = "Detalhes do Curso";
 }
 
-<h1>Detalhes do Curso</h1>
+<div class="page-container animate-fade-in">
+    <div class="page-title">
+        <h1><i class="bi bi-info-circle-fill"></i> Detalhes do Curso</h1>
+    </div>
 
-<div>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Titulo)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Titulo)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Descricao)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Descricao)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.PrecoBase)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.PrecoBase)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.CargaHoraria)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.CargaHoraria)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">Editar</a>
-    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+    <div class="details-card">
+        <div class="details-header">
+            <h2>@Model.Titulo</h2>
+        </div>
+        
+        <div class="details-body">
+            <div class="detail-item">
+                <div class="detail-label">
+                    <i class="bi bi-book"></i> Título do Curso
+                </div>
+                <div class="detail-value">
+                    @Model.Titulo
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">
+                    <i class="bi bi-file-text"></i> Descrição
+                </div>
+                <div class="detail-value">
+                    @(string.IsNullOrEmpty(Model.Descricao) ? "Sem descrição" : Model.Descricao)
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">
+                    <i class="bi bi-cash"></i> Preço Base
+                </div>
+                <div class="detail-value price">
+                    @Model.PrecoBase.ToString("C")
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">
+                    <i class="bi bi-clock"></i> Carga Horária
+                </div>
+                <div class="detail-value hours">
+                    @Model.CargaHoraria horas
+                </div>
+            </div>
+        </div>
+        
+        <div class="details-actions">
+            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-warning">
+                <i class="bi bi-pencil"></i> Editar
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Voltar para Lista
+            </a>
+        </div>
+    </div>
 </div>

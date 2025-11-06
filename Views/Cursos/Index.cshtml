@@ -4,46 +4,89 @@
     ViewData["Title"] = "Cursos";
 }
 
-<h1>Cursos</h1>
-
-<p>
-    <a asp-action="Create" class="btn btn-primary">Novo Curso</a>
-</p>
-
-<form asp-action="Index" method="get" class="mb-4">
-    <div class="input-group">
-        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Buscar cursos...">
-        <button type="submit" class="btn btn-outline-secondary">Buscar</button>
-        @if (ViewData["CurrentFilter"] != null)
-        {
-            <a asp-action="Index" class="btn btn-outline-secondary">Limpar</a>
-        }
+<div class="page-container animate-fade-in">
+    <div class="page-title">
+        <h1><i class="bi bi-journal-bookmark-fill"></i> Cursos</h1>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Novo Curso
+        </a>
     </div>
-</form>
 
-<table class="table table-striped">
-    <thead class="table-dark">
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.Titulo)</th>
-            <th>@Html.DisplayNameFor(model => model.PrecoBase)</th>
-            <th>@Html.DisplayNameFor(model => model.CargaHoraria)</th>
-            <th>A��es</th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>@Html.DisplayFor(modelItem => item.Titulo)</td>
-            <td>@Html.DisplayFor(modelItem => item.PrecoBase)</td>
-            <td>@Html.DisplayFor(modelItem => item.CargaHoraria)</td>
-            <td>
-                <div class="btn-group" role="group">
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Editar</a>
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Detalhes</a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
-                </div>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    <div class="search-box">
+        <form asp-action="Index" method="get">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" 
+                       class="form-control" placeholder="Buscar cursos por título ou descrição...">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Buscar
+                </button>
+                @if (ViewData["CurrentFilter"] != null)
+                {
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Limpar
+                    </a>
+                }
+            </div>
+        </form>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="table-wrapper">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th><i class="bi bi-book"></i> @Html.DisplayNameFor(model => model.Titulo)</th>
+                        <th><i class="bi bi-cash"></i> @Html.DisplayNameFor(model => model.PrecoBase)</th>
+                        <th><i class="bi bi-clock"></i> @Html.DisplayNameFor(model => model.CargaHoraria)</th>
+                        <th style="width: 250px;"><i class="bi bi-gear"></i> Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+            @foreach (var item in Model) {
+                    <tr>
+                        <td>
+                            <strong>@Html.DisplayFor(modelItem => item.Titulo)</strong>
+                        </td>
+                        <td>
+                            <span class="badge-custom badge-green">
+                                @item.PrecoBase.ToString("C")
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge-custom badge-blue">
+                                @item.CargaHoraria horas
+                            </span>
+                        </td>
+                        <td>
+                            <div class="btn-action-group">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-eye"></i> Ver
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                                    <i class="bi bi-trash"></i> Excluir
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+            }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <h3>Nenhum curso encontrado</h3>
+            <p>@(ViewData["CurrentFilter"] != null ? "Tente uma busca diferente ou " : "")Comece criando seu primeiro curso!</p>
+            <a asp-action="Create" class="btn btn-success mt-3">
+                <i class="bi bi-plus-circle"></i> Criar Primeiro Curso
+            </a>
+        </div>
+    }
+</div>

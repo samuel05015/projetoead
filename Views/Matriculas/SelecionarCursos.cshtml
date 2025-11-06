@@ -1,38 +1,45 @@
 @model eadprojeto.Models.ViewModels.MatriculaViewModel
 
 @{
-    ViewData["Title"] = "Selecionar Cursos para MatrÌcula";
+    ViewData["Title"] = "Selecionar Cursos para Matr√≠cula";
 }
 
-<h1>MatrÌcula de Aluno</h1>
-<h4>Aluno: @Model.AlunoNome</h4>
+<div class="page-container animate-fade-in">
+    <div class="page-title">
+        <h1><i class="bi bi-clipboard-check-fill"></i> Matr√≠cula de Aluno</h1>
+    </div>
 
-<hr />
+    <div class="details-card" style="max-width: 100%; margin-bottom: 2rem;">
+        <div class="details-header">
+            <h2><i class="bi bi-person-fill"></i> Aluno: @Model.AlunoNome</h2>
+        </div>
+    </div>
 
-<form asp-action="SelecionarCursos" method="post">
-    <input type="hidden" asp-for="AlunoId" />
-    <input type="hidden" asp-for="AlunoNome" />
-    
-    <div asp-validation-summary="All" class="text-danger"></div>
-    
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead class="table-dark">
-                <tr>
-                    <th>Selecionar</th>
-                    <th>Curso</th>
-                    <th>Carga Hor·ria</th>
-                    <th>PreÁo Base (R$)</th>
-                    <th>PreÁo a Pagar (R$)</th>
-                </tr>
-            </thead>
-            <tbody>
+    <form asp-action="SelecionarCursos" method="post">
+        <input type="hidden" asp-for="AlunoId" />
+        <input type="hidden" asp-for="AlunoNome" />
+        
+        <div asp-validation-summary="All" class="alert alert-danger-custom mb-3"></div>
+        
+        <div class="table-wrapper">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="width: 100px;"><i class="bi bi-check-square"></i> SELECIONAR</th>
+                        <th><i class="bi bi-book"></i> CURSO</th>
+                        <th><i class="bi bi-clock"></i> CARGA HOR√ÅRIA</th>
+                        <th><i class="bi bi-tag"></i> PRE√áO BASE (R$)</th>
+                        <th style="width: 200px;"><i class="bi bi-cash"></i> PRE√áO A PAGAR (R$)</th>
+                    </tr>
+                </thead>
+                <tbody>
                 @for (int i = 0; i < Model.Cursos.Count; i++)
                 {
                     var curso = Model.Cursos[i];
-                    var statusText = curso.JaMatriculado ? " (J· Matriculado)" : "";
+                    var statusText = curso.JaMatriculado ? " (J√° Matriculado)" : "";
+                    var rowClass = curso.JaMatriculado ? "table-secondary" : "";
                     
-                    <tr>
+                    <tr class="@rowClass">
                         <td>
                             <input type="hidden" name="Cursos[@i].CursoId" value="@curso.CursoId" />
                             <input type="hidden" name="Cursos[@i].Titulo" value="@curso.Titulo" />
@@ -43,7 +50,7 @@
                             <div class="form-check">
                                 @if (curso.JaMatriculado)
                                 {
-                                    <input class="form-check-input" type="checkbox" disabled />
+                                    <input class="form-check-input" type="checkbox" disabled checked />
                                     <input type="hidden" name="Cursos[@i].Selecionado" value="false" />
                                 }
                                 else
@@ -53,13 +60,27 @@
                                 }
                             </div>
                         </td>
-                        <td>@curso.Titulo @statusText</td>
-                        <td>@curso.CargaHoraria horas</td>
-                        <td>@curso.PrecoBase.ToString("N2")</td>
+                        <td>
+                            <strong style="color: var(--text-primary);">@curso.Titulo</strong>
+                            @if (curso.JaMatriculado)
+                            {
+                                <span class="badge-custom badge-green ms-2">
+                                    <i class="bi bi-check-circle"></i> J√° Matriculado
+                                </span>
+                            }
+                        </td>
+                        <td style="color: var(--text-primary);">
+                            <span class="badge-custom badge-blue">
+                                @curso.CargaHoraria horas
+                            </span>
+                        </td>
+                        <td style="color: var(--accent-green); font-weight: 600;">
+                            R$ @curso.PrecoBase.ToString("N2")
+                        </td>
                         <td>
                             @if (curso.JaMatriculado)
                             {
-                                <input type="number" class="form-control" disabled value="@curso.PrecoBase" />
+                                <input type="number" class="form-control" disabled value="@curso.PrecoBase" style="background: rgba(255,255,255,0.05); color: var(--text-secondary);" />
                                 <input type="hidden" name="Cursos[@i].PrecoPago" value="@curso.PrecoBase" />
                             }
                             else
@@ -73,17 +94,22 @@
         </table>
     </div>
     
-    <div class="mb-3">
-        <button type="submit" class="btn btn-primary">Matricular</button>
-        <a asp-controller="Alunos" asp-action="Index" class="btn btn-secondary">Voltar</a>
+    <div class="form-actions" style="margin-top: 2rem;">
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-check-circle"></i> Matricular Selecionados
+        </button>
+        <a asp-controller="Alunos" asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Voltar
+        </a>
     </div>
 </form>
+</div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
     
     <script>
-        // Script para controlar checkboxes e campos de preÁo
+        // Script para controlar checkboxes e campos de preÔøΩo
         document.addEventListener('DOMContentLoaded', function() {
             // Manipular o comportamento dos checkboxes para garantir que o valor correto seja enviado
             const checkboxes = document.querySelectorAll('input[type="checkbox"]:not([disabled])');
@@ -100,7 +126,7 @@
                     if (priceInput) {
                         priceInput.disabled = !this.checked;
                         
-                        // Se desabilitar, definir valor para o preÁo base
+                        // Se desabilitar, definir valor para o preÔøΩo base
                         if (!this.checked) {
                             const precoBase = parseFloat(row.querySelector('td:nth-child(4)').textContent.trim());
                             priceInput.value = precoBase;

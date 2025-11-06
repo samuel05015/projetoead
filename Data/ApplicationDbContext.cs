@@ -1,9 +1,10 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using eadprojeto.Models;
 
 namespace eadprojeto.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
             : base(options)
@@ -27,13 +28,13 @@ namespace eadprojeto.Data
                 .HasOne(m => m.Aluno)
                 .WithMany(a => a.Matriculas)
                 .HasForeignKey(m => m.AlunoId)
-                .OnDelete(DeleteBehavior.Restrict); // Impedir deleção em cascata
+                .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Matricula>()
                 .HasOne(m => m.Curso)
                 .WithMany(c => c.Matriculas)
                 .HasForeignKey(m => m.CursoId)
-                .OnDelete(DeleteBehavior.Restrict); // Impedir deleção em cascata
+                .OnDelete(DeleteBehavior.Restrict);
 
             // Configuração de precisão para campos decimais
             modelBuilder.Entity<Curso>()
@@ -51,7 +52,7 @@ namespace eadprojeto.Data
             // Configuração para o tipo data/hora (usando UTC para armazenamento)
             modelBuilder.Entity<Matricula>()
                 .Property(m => m.Data)
-                .HasColumnType("timestamp with time zone"); // Usando timestamp with time zone para armazenamento UTC
+                .HasColumnType("timestamp with time zone");
         }
     }
 }

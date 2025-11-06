@@ -1,6 +1,74 @@
 ﻿@{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Política de Privacidade";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="page-container animate-fade-in">
+    <div class="page-title">
+        <h1><i class="bi bi-shield-lock-fill"></i> Política de Privacidade</h1>
+    </div>
+
+    <div class="details-card">
+        <div class="details-body">
+            <div class="detail-item">
+                <div class="detail-label">
+                    <i class="bi bi-info-circle"></i> Sobre seus dados
+                </div>
+                <div class="detail-value" style="font-size: 1rem; line-height: 1.8;">
+                    Esta plataforma EAD está comprometida com a proteção e privacidade de seus dados pessoais.
+                    Coletamos apenas as informações necessárias para o funcionamento adequado do sistema de
+                    gerenciamento de matrículas e cursos.
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">
+                    <i class="bi bi-database"></i> Dados coletados
+                </div>
+                <div class="detail-value" style="font-size: 1rem; line-height: 1.8;">
+                    <ul style="margin-top: 1rem; color: var(--text-secondary);">
+                        <li>Nome completo e email para cadastro de alunos</li>
+                        <li>Informações de matrícula em cursos</li>
+                        <li>Dados de acesso e autenticação</li>
+                        <li>Informações de cursos e carga horária</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">
+                    <i class="bi bi-shield-check"></i> Segurança
+                </div>
+                <div class="detail-value" style="font-size: 1rem; line-height: 1.8;">
+                    Utilizamos medidas de segurança apropriadas para proteger seus dados contra acesso não autorizado,
+                    alteração, divulgação ou destruição. Seus dados são armazenados de forma segura e criptografada.
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">
+                    <i class="bi bi-person-check"></i> Seus direitos
+                </div>
+                <div class="detail-value" style="font-size: 1rem; line-height: 1.8;">
+                    Você tem o direito de acessar, corrigir ou solicitar a exclusão de seus dados pessoais a qualquer momento.
+                    Entre em contato com o administrador da plataforma para exercer esses direitos.
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">
+                    <i class="bi bi-envelope"></i> Contato
+                </div>
+                <div class="detail-value" style="font-size: 1rem; line-height: 1.8;">
+                    Para questões relacionadas à privacidade e proteção de dados, entre em contato através dos
+                    canais oficiais da instituição.
+                </div>
+            </div>
+        </div>
+        
+        <div class="details-actions">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-arrow-left"></i> Voltar para Home
+            </a>
+        </div>
+    </div>
+</div>

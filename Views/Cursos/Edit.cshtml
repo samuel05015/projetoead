@@ -4,40 +4,62 @@
     ViewData["Title"] = "Editar Curso";
 }
 
-<h1>Editar Curso</h1>
+<div class="page-container animate-fade-in">
+    <div class="page-title">
+        <h1><i class="bi bi-pencil-fill"></i> Editar Curso</h1>
+    </div>
 
-<hr />
-<div class="row">
-    <div class="col-md-6">
+    <div class="form-card">
         <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger-custom"></div>
             <input type="hidden" asp-for="Id" />
+            
             <div class="mb-3">
-                <label asp-for="Titulo" class="form-label"></label>
-                <input asp-for="Titulo" class="form-control" />
+                <label asp-for="Titulo" class="form-label">
+                    <i class="bi bi-book"></i> @Html.DisplayNameFor(model => model.Titulo)
+                </label>
+                <input asp-for="Titulo" class="form-control" placeholder="Digite o título do curso" />
                 <span asp-validation-for="Titulo" class="text-danger"></span>
             </div>
+            
             <div class="mb-3">
-                <label asp-for="Descricao" class="form-label"></label>
-                <textarea asp-for="Descricao" class="form-control" rows="3"></textarea>
+                <label asp-for="Descricao" class="form-label">
+                    <i class="bi bi-file-text"></i> @Html.DisplayNameFor(model => model.Descricao)
+                </label>
+                <textarea asp-for="Descricao" class="form-control" rows="4" 
+                          placeholder="Descreva o conteúdo e objetivos do curso"></textarea>
                 <span asp-validation-for="Descricao" class="text-danger"></span>
             </div>
+            
             <div class="mb-3">
-                <label asp-for="PrecoBase" class="form-label"></label>
+                <label asp-for="PrecoBase" class="form-label">
+                    <i class="bi bi-cash"></i> @Html.DisplayNameFor(model => model.PrecoBase)
+                </label>
                 <div class="input-group">
                     <span class="input-group-text">R$</span>
-                    <input asp-for="PrecoBase" class="form-control" />
+                    <input asp-for="PrecoBase" class="form-control" placeholder="0,00" />
                 </div>
                 <span asp-validation-for="PrecoBase" class="text-danger"></span>
             </div>
+            
             <div class="mb-3">
-                <label asp-for="CargaHoraria" class="form-label"></label>
-                <input asp-for="CargaHoraria" class="form-control" />
+                <label asp-for="CargaHoraria" class="form-label">
+                    <i class="bi bi-clock"></i> @Html.DisplayNameFor(model => model.CargaHoraria)
+                </label>
+                <div class="input-group">
+                    <input asp-for="CargaHoraria" class="form-control" placeholder="0" />
+                    <span class="input-group-text">horas</span>
+                </div>
                 <span asp-validation-for="CargaHoraria" class="text-danger"></span>
             </div>
-            <div class="mb-3">
-                <button type="submit" class="btn btn-primary">Salvar</button>
-                <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle"></i> Salvar Alterações
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-x-circle"></i> Cancelar
+                </a>
             </div>
         </form>
     </div>

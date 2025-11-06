@@ -4,47 +4,98 @@
     ViewData["Title"] = "Alunos";
 }
 
-<h1>Alunos</h1>
-
-<p>
-    <a asp-action="Create" class="btn btn-primary">Novo Aluno</a>
-</p>
-
-<form asp-action="Index" method="get" class="mb-4">
-    <div class="input-group">
-        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Buscar alunos...">
-        <button type="submit" class="btn btn-outline-secondary">Buscar</button>
-        @if (ViewData["CurrentFilter"] != null)
-        {
-            <a asp-action="Index" class="btn btn-outline-secondary">Limpar</a>
-        }
+<div class="page-container animate-fade-in">
+    <div class="page-title">
+        <h1><i class="bi bi-people-fill"></i> Alunos</h1>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Novo Aluno
+        </a>
     </div>
-</form>
 
-<table class="table table-striped">
-    <thead class="table-dark">
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.Nome)</th>
-            <th>@Html.DisplayNameFor(model => model.Email)</th>
-            <th>@Html.DisplayNameFor(model => model.Telefone)</th>
-            <th>Ações</th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>@Html.DisplayFor(modelItem => item.Nome)</td>
-            <td>@Html.DisplayFor(modelItem => item.Email)</td>
-            <td>@Html.DisplayFor(modelItem => item.Telefone)</td>
-            <td>
-                <div class="btn-group" role="group">
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Editar</a>
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info text-white">Detalhes</a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
-                    <a asp-controller="Matriculas" asp-action="MatriculasAluno" asp-route-alunoId="@item.Id" class="btn btn-sm btn-success">Matrículas</a>
-                </div>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+    <div class="search-box">
+        <form asp-action="Index" method="get">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" 
+                       class="form-control" placeholder="Buscar alunos por nome, email ou telefone...">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Buscar
+                </button>
+                @if (ViewData["CurrentFilter"] != null)
+                {
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Limpar
+                    </a>
+                }
+            </div>
+        </form>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="table-wrapper">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th><i class="bi bi-person"></i> @Html.DisplayNameFor(model => model.Nome)</th>
+                        <th><i class="bi bi-envelope"></i> @Html.DisplayNameFor(model => model.Email)</th>
+                        <th><i class="bi bi-telephone"></i> @Html.DisplayNameFor(model => model.Telefone)</th>
+                        <th style="width: 320px;"><i class="bi bi-gear"></i> AÃ§Ãµes</th>
+                    </tr>
+                </thead>
+                <tbody>
+            @foreach (var item in Model) {
+                    <tr>
+                        <td>
+                            <strong style="color: var(--text-primary);">@item.Nome</strong>
+                        </td>
+                        <td style="color: var(--text-primary);">
+                            <i class="bi bi-envelope-fill" style="color: var(--accent-blue); margin-right: 5px;"></i>
+                            @item.Email
+                        </td>
+                        <td style="color: var(--text-primary);">
+                            @if (!string.IsNullOrEmpty(item.Telefone))
+                            {
+                                <i class="bi bi-telephone-fill" style="color: var(--accent-green); margin-right: 5px;"></i>
+                                @item.Telefone
+                            }
+                            else
+                            {
+                                <span style="color: var(--text-secondary);">-</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="btn-action-group">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-eye"></i> Ver
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </a>
+                                <a asp-controller="Matriculas" asp-action="MatriculasAluno" asp-route-alunoId="@item.Id" 
+                                   class="btn btn-sm btn-success">
+                                    <i class="bi bi-clipboard-check"></i> MatrÃ­culas
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                                    <i class="bi bi-trash"></i> Excluir
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+            }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <h3>Nenhum aluno encontrado</h3>
+            <p>@(ViewData["CurrentFilter"] != null ? "Tente uma busca diferente ou " : "")Comece cadastrando seu primeiro aluno!</p>
+            <a asp-action="Create" class="btn btn-success mt-3">
+                <i class="bi bi-plus-circle"></i> Cadastrar Primeiro Aluno
+            </a>
+        </div>
+    }
+</div>

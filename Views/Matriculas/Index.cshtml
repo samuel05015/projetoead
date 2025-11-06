@@ -1,62 +1,126 @@
 @model IEnumerable<eadprojeto.Models.Matricula>
 
 @{
-    ViewData["Title"] = "MatrÌculas";
+    ViewData["Title"] = "Matr√≠culas";
 }
 
-<h1>MatrÌculas</h1>
-
-<p>
-    <a asp-action="Create" class="btn btn-primary">Nova MatrÌcula</a>
-</p>
-
-<form asp-action="Index" method="get" class="mb-4">
-    <div class="input-group">
-        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Buscar matrÌculas...">
-        <button type="submit" class="btn btn-outline-secondary">Buscar</button>
-        @if (ViewData["CurrentFilter"] != null)
-        {
-            <a asp-action="Index" class="btn btn-outline-secondary">Limpar</a>
-        }
+<div class="page-container animate-fade-in">
+    <div class="page-title">
+        <h1><i class="bi bi-clipboard-check-fill"></i> Matr√≠culas</h1>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Nova Matr√≠cula
+        </a>
     </div>
-</form>
 
-<table class="table table-striped">
-    <thead class="table-dark">
-        <tr>
-            <th>Aluno</th>
-            <th>Curso</th>
-            <th>Data</th>
-            <th>Status</th>
-            <th>Progresso</th>
-            <th>AÁıes</th>
-        </tr>
-    </thead>
-    <tbody>
-    @foreach (var item in Model) {
-        <tr>
-            <td>@item.Aluno?.Nome</td>
-            <td>@item.Curso?.Titulo</td>
-            <td>@item.Data.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
-            <td>@Html.DisplayFor(modelItem => item.Status)</td>
-            <td>
-                <div class="progress">
-                    <div class="progress-bar @(item.Status == StatusMatricula.Concluido ? "bg-success" : 
-                                              item.Status == StatusMatricula.Cancelado ? "bg-danger" : "bg-primary")" 
-                         role="progressbar" style="width: @(item.Progresso)%;" 
-                         aria-valuenow="@item.Progresso" aria-valuemin="0" aria-valuemax="100">
-                        @(item.Progresso)%
-                    </div>
-                </div>
-            </td>
-            <td>
-                <div class="btn-group" role="group">
-                    <a asp-action="Edit" asp-route-alunoId="@item.AlunoId" asp-route-cursoId="@item.CursoId" class="btn btn-sm btn-primary">Editar</a>
-                    <a asp-action="Details" asp-route-alunoId="@item.AlunoId" asp-route-cursoId="@item.CursoId" class="btn btn-sm btn-info text-white">Detalhes</a>
-                    <a asp-controller="Matriculas" asp-action="MatriculasAluno" asp-route-alunoId="@item.AlunoId" class="btn btn-sm btn-success">Ver Aluno</a>
-                </div>
-            </td>
-        </tr>
+    <div class="search-box">
+        <form asp-action="Index" method="get">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" 
+                       class="form-control" placeholder="Buscar matr√≠culas por aluno ou curso...">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Buscar
+                </button>
+                @if (ViewData["CurrentFilter"] != null)
+                {
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Limpar
+                    </a>
+                }
+            </div>
+        </form>
+    </div>
+
+    @if (Model.Any())
+    {
+        <div class="table-wrapper">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th><i class="bi bi-person"></i> ALUNO</th>
+                        <th><i class="bi bi-book"></i> CURSO</th>
+                        <th><i class="bi bi-calendar"></i> DATA</th>
+                        <th><i class="bi bi-flag"></i> STATUS</th>
+                        <th style="width: 200px;"><i class="bi bi-graph-up"></i> PROGRESSO</th>
+                        <th style="width: 270px;"><i class="bi bi-gear"></i> A√á√ïES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model) {
+                    <tr>
+                        <td>
+                            <strong style="color: var(--text-primary);">@item.Aluno?.Nome</strong>
+                        </td>
+                        <td style="color: var(--text-primary);">
+                            @item.Curso?.Titulo
+                        </td>
+                        <td style="color: var(--text-primary);">
+                            @item.Data.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                        </td>
+                        <td>
+                            @if (item.Status == StatusMatricula.Ativo)
+                            {
+                                <span class="badge-custom badge-blue">
+                                    <i class="bi bi-play-circle"></i> @item.Status
+                                </span>
+                            }
+                            else if (item.Status == StatusMatricula.Concluido)
+                            {
+                                <span class="badge-custom badge-green">
+                                    <i class="bi bi-check-circle"></i> @item.Status
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge-custom badge-red">
+                                    <i class="bi bi-x-circle"></i> @item.Status
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            <div style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; overflow: hidden; height: 30px; position: relative;">
+                                <div style="background: @(item.Status == StatusMatricula.Concluido ? "linear-gradient(90deg, var(--accent-green), #2ea043)" : 
+                                                          item.Status == StatusMatricula.Cancelado ? "linear-gradient(90deg, var(--accent-red), #da3633)" : 
+                                                          "linear-gradient(90deg, var(--accent-blue), #1f6feb)");
+                                            width: @(item.Progresso)%; height: 100%; transition: width 0.3s ease;">
+                                </div>
+                                <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+                                             color: white; font-weight: 600; font-size: 0.9rem; text-shadow: 0 1px 3px rgba(0,0,0,0.5);">
+                                    @(item.Progresso)%
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="btn-action-group">
+                                <a asp-action="Details" asp-route-alunoId="@item.AlunoId" asp-route-cursoId="@item.CursoId" 
+                                   class="btn btn-sm btn-primary">
+                                    <i class="bi bi-eye"></i> Ver
+                                </a>
+                                <a asp-action="Edit" asp-route-alunoId="@item.AlunoId" asp-route-cursoId="@item.CursoId" 
+                                   class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </a>
+                                <a asp-controller="Matriculas" asp-action="MatriculasAluno" asp-route-alunoId="@item.AlunoId" 
+                                   class="btn btn-sm btn-success">
+                                    <i class="bi bi-person-circle"></i> Ver Aluno
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
     }
-    </tbody>
-</table>
+    else
+    {
+        <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <h3>Nenhuma matr√≠cula encontrada</h3>
+            <p>@(ViewData["CurrentFilter"] != null ? "Tente uma busca diferente ou " : "")Comece cadastrando sua primeira matr√≠cula!</p>
+            <a asp-action="Create" class="btn btn-success mt-3">
+                <i class="bi bi-plus-circle"></i> Criar Primeira Matr√≠cula
+            </a>
+        </div>
+    }
+</div>

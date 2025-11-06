@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "Acesso Negado";
+}
+
+<style>
+    .access-denied-container {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+    }
+
+    .access-denied-card {
+        background: var(--bg-card);
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--border-color);
+        text-align: center;
+        padding: 4rem 3rem;
+        max-width: 600px;
+    }
+
+    .access-denied-icon {
+        font-size: 6rem;
+        color: var(--accent-red);
+        margin-bottom: 2rem;
+        animation: shake 0.5s ease-in-out;
+    }
+
+    @@keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+    }
+
+    .access-denied-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent-red);
+        margin-bottom: 1rem;
+    }
+
+    .access-denied-message {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+        margin-bottom: 2.5rem;
+        line-height: 1.6;
+    }
+
+    .access-denied-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+</style>
+
+<div class="access-denied-container animate-fade-in">
+    <div class="access-denied-card">
+        <div class="access-denied-icon">
+            <i class="bi bi-shield-x"></i>
+        </div>
+        
+        <h1 class="access-denied-title">Acesso Negado</h1>
+        
+        <p class="access-denied-message">
+            Você não tem permissão para acessar este recurso.<br/>
+            Por favor, faça login com uma conta autorizada ou retorne à página inicial.
+        </p>
+        
+        <div class="access-denied-actions">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-house"></i> Voltar para Home
+            </a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-success">
+                <i class="bi bi-box-arrow-in-right"></i> Fazer Login
+            </a>
+        </div>
+    </div>
+</div>
